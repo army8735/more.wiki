@@ -101,9 +101,6 @@ $fn2($v) {
 body{fn();$fn2(1)}
 ```
 ```css
-$fn2($v) {
-  padding:$v
-}
 body{margin:0;padding:1}
 ```
 单行注释
