@@ -67,7 +67,7 @@ div {
 ```
 文件拆分
 ---
-没有改变，因此可以严格对应到源文件以及行数，构建工具可选将@import的文件合并进来。按照css的规范草案，变量作用域为页面级，即一个页面上的所有css共享变量名，包括@import导入的，后出现的拥有高优先级。想要使用此功能，请用parseFile接口并适配第2个参数，具体请见下方[parseFile高级用法](https://github.com/army8735/more/wiki/document#parsefile高级用法)。
+没有改变，因此可以严格对应到源文件以及行数，构建工具可选将@import的文件合并进来。按照css的规范草案，变量作用域为页面级，即一个页面上的所有css共享变量名，包括@import导入的，后出现的拥有高优先级。想要使用此功能，请用parseFile接口并适配第2个参数combo为true，具体请见下方[parseFile高级用法](https://github.com/army8735/more/wiki/document#parsefile高级用法)。
 ```css
 @import "child.css";
 ```
@@ -112,12 +112,8 @@ parseFile高级用法
 ---
 由于more独特的设计，@import的文件并未静态合并解析，而是按浏览器标准拆开，而诸如变量等作用域却是页面级共享，拆开的文件难以知晓是否同属于一个页面。
 
-在忽略parseFile的第2个参数的时候，变量等作用域是顺序级，即使用一个变量时变量的声明需要在本文件任意处或者已被@import的文件中（包括递归）；被@import的文件中无法使用后面文件中才出现的变量等。
+在忽略parseFile的第2个参数的时候，变量等作用域是文件级，即使用一个变量时变量的声明需要在本文件任意处，其它文件的则访问不到。想要跨文件访问可以使用config方法来配置全局作用域的变量。
 
-一般情况下这个问题可以忽略，影响不大。
+如果需求按照严格css草案规范，作用域是页面级共享，不同文件之间要相互访问变量，请将parseFile的第2个参数传true，它会静态合并所有@import进来的文件为一个。
 
-如果需求按照严格css草案规范，作用域是页面级共享，被@import的文件也要使用后面文件中出现的变量等，请将入口css文件的parseFile的第2个参数传true：parseFile(File:String, true)。
-
-它会在内部维护一个导入关系，页面引用的主css文件会分析所有@import的文件，然后将变量等作用域共享为页面级，当被@import的文件被解析时，优先使用这个已存在的作用域。
-
-判断css是否是入口（即被文件link标签导入）的方法是查看request的refferrer，入口的refferrer是页面地址，被@import的是@import它的css，直接访问是空。
+推荐使用config来配置，它更合理且不会冲突。
