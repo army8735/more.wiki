@@ -47,7 +47,9 @@ div {
 ```
 Extends
 ---
-`@extend` is a keyword.
+
+You can use multiple inheritance and nested inheritance in More.It does not require special written style of selector (space-insensitive), supports deep inheritance (including sub-selectors and pseudo-objects, etc.). Nested inheritance is processed according to the order of appearance. Keyword @extend can be omitted for Less compatible, but it is not recommended.
+
 ```css
 .father {
   margin:0;
