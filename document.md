@@ -24,7 +24,9 @@ compiles to
 ```
 Variables
 ---
-both `@` and `$` can be the variable declaration, `$` is better than `@`.
+
+Both @ and $ can be used to declare the variables, but $ is recommended, since @ is a resevered word in CSS. It is noteworthy that More provides the `config` interface to access the public global varibles.
+
 ```css
 $a: 1;
 @b: 'Verdana';
@@ -34,6 +36,7 @@ div {
 }
 ```
 compiles to
+
 ```css
  
  
