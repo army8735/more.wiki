@@ -2,6 +2,9 @@ More is a CSS preprocessor elaborately devoting to brevity and a light implement
 
 Nested rules
 ---
+
+More supports the nested CSS selectors, which is easy to write and read, and strictly guarantees the consistent line number and style for debugging.
+
 ```css
 .outer {
   margin: 0;
