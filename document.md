@@ -1,3 +1,5 @@
+More is a CSS preprocessor elaborately devoting to brevity and a light implementation，which doesn't alter CSS specification, ensuring the same execution and the same line number of the converted codes consistent.
+
 Nested rules
 ---
 ```css
