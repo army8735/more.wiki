@@ -140,7 +140,7 @@ for, for in, for of:
 @for($i in [1,2,3]) {
   .icon-$i{margin:$i}
 }
-@for($i iof [1,2,3]) {
+@for($i of [1,2,3]) {
   .icon-$i{margin:$i}
 }
 ```
