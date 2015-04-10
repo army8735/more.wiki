@@ -117,7 +117,7 @@ a{margin:1 2px 3px 3pt}
 
 Conditional Statement
 ---
-use if and else：
+use if and else:
 ```css
 @if($a) {
   div{margin:$a}
@@ -132,7 +132,7 @@ use if and else：
 
 Loop Statement
 ---
-for、for in、for of：
+for, for in, for of:
 ```css
 @for($i = 0; $i < 10; $i++) {
   .icon-$i{margin:$i}
@@ -147,7 +147,7 @@ for、for in、for of：
 
 Built-in Function
 ---
-basename、extname、dir、width、height：
+basename、extname、dir、width、height:
 ```css
 $a = @basename('icon.png');
 $b = @extname('icon.png');
