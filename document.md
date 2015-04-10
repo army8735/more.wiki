@@ -114,3 +114,102 @@ compiles to
 ```css
 a{margin:1 2px 3px 3pt}
 ```
+
+Conditional Statement
+---
+use if and else：
+```css
+@if($a) {
+  div{margin:$a}
+}
+@elseif($b) {
+  div{margin:$b}
+}
+@else {
+  div{margin:0}
+}
+```
+
+Loop Statement
+---
+for、for in、for of：
+```css
+@for($i = 0; $i < 10; $i++) {
+  .icon-$i{margin:$i}
+}
+@for($i in [1,2,3]) {
+  .icon-$i{margin:$i}
+}
+@for($i iof [1,2,3]) {
+  .icon-$i{margin:$i}
+}
+```
+
+Built-in Function
+---
+basename、extname、dir、width、height：
+```css
+$a = @basename('icon.png');
+$b = @extname('icon.png');
+$list = @dir('./img/*.png');
+$w = @width('./1.png');
+$h = @height('./1.png');
+```
+
+Syntax Enhanced
+---
+```
+VARDECL
+  $VAR : [ ITEMLISTopt ]
+  $VAR = [ ITEMLISTopt ]
+
+ITEMLIST
+  ITEM
+  ITEM ,
+
+ITEM
+  STYLE
+  VALUE
+
+VARSTMT
+  VARDECL
+  VARDECL ,
+  VARDECL ;
+
+EQSTMT
+  RELSTMT
+  RELSTMT == RELSTMT
+  RELSTMT != RELSTMT
+
+RELSTMT
+  ADDSTMT
+  ADDSTMT > ADDSTMT
+  ADDSTMT < ADDSTMT
+  ADDSTMT >= ADDSTMT
+  ADDSTMT <= ADDSTMT
+
+ADDSTMT
+  MTPLSTMT
+  MTPLSTMT + MTPLSTMT
+  MTPLSTMT - MTPLSTMT
+
+MTPLSTMT
+  POSTFIXSTMT
+  POSTFIXSTMT * POSTFIXSTMT
+  POSTFIXSTMT / POSTFIXSTMT
+
+POSTFIXSTMT
+  PRMRSTMT
+  PRMRSTMT ++
+  PRMRSTMT --
+
+PRMRSTMT
+  $var
+  number
+  string
+  ( EQSTMT )
+  ARRLTR
+
+ARRLTR
+  [ ITEMLISTopt ]
+```
